@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trainings — Muhammad Asadullah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-deep:#0D3B2E;
+    --green-mid:#1A5C44;
+    --green-light:#E8F4F0;
+    --gold:#C5922D;
+    --gold-light:#F0D9A8;
+    --cream:#F7F4EE;
+    --ink:#1A1A1A;
+    --muted:#5A6475;
+    --border:#D9D4C8;
+    --white:#FFFFFF;
+    --r:0.75rem;
+    --shadow:0 4px 24px rgba(13,59,46,0.08);
+    --transition:0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+
+  /* NAV */
+  nav{
+    background:var(--green-deep);
+    padding:0 5%;position:sticky;top:0;z-index:100;
+    box-shadow:0 2px 16px rgba(0,0,0,0.2);
+  }
+  .nav-inner{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:70px}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--white)}
+  .nav-logo span{color:var(--gold)}
+  .nav-back{
+    display:flex;align-items:center;gap:0.5rem;
+    color:rgba(255,255,255,0.75);font-size:0.875rem;font-weight:500;
+    transition:color var(--transition);
+  }
+  .nav-back:hover{color:var(--gold)}
+  .nav-links{display:flex;gap:1.5rem;align-items:center}
+  .nav-links a{color:rgba(255,255,255,0.8);font-size:0.85rem;transition:color var(--transition)}
+  .nav-links a:hover{color:var(--gold)}
+  .nav-links a.active{color:var(--gold)}
+
+  /* HERO */
+  .page-hero{
+    background:var(--green-deep);
+    padding:70px 5% 50px;
+    position:relative;overflow:hidden;
+  }
+  .page-hero::before{
+    content:'';position:absolute;right:-100px;top:-100px;
+    width:400px;height:400px;border-radius:50%;
+    background:radial-gradient(circle,rgba(197,146,45,0.1) 0%,transparent 70%);
+  }
+  .page-hero-inner{max-width:1140px;margin:0 auto;position:relative;z-index:1}
+  .breadcrumb{font-size:0.78rem;color:rgba(255,255,255,0.45);margin-bottom:1rem}
+  .breadcrumb a{color:var(--gold);opacity:0.8}
+  .breadcrumb a:hover{opacity:1}
+  .page-title{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2rem,4vw,3.25rem);font-weight:700;
+    color:var(--white);margin-bottom:0.75rem;
+  }
+  .page-sub{color:rgba(255,255,255,0.6);font-size:1rem;max-width:600px;margin-bottom:2rem}
+  .hero-stats-row{display:flex;gap:2rem;flex-wrap:wrap}
+  .hstat{text-align:left}
+  .hstat-num{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;color:var(--gold)}
+  .hstat-label{font-size:0.75rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.08em}
+
+  /* CONTROLS */
+  .controls-bar{
+    background:var(--white);
+    border-bottom:1px solid var(--border);
+    padding:1.25rem 5%;
+    position:sticky;top:70px;z-index:90;
+  }
+  .controls-inner{max-width:1140px;margin:0 auto;display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+  .search-wrap{position:relative;flex:1;min-width:200px}
+  .search-wrap input{
+    width:100%;padding:0.65rem 1rem 0.65rem 2.5rem;
+    border:1px solid var(--border);border-radius:50px;
+    font-family:inherit;font-size:0.875rem;
+    background:var(--cream);color:var(--ink);
+    transition:border-color var(--transition),box-shadow var(--transition);
+    outline:none;
+  }
+  .search-wrap input:focus{border-color:var(--green-mid);box-shadow:0 0 0 3px rgba(26,92,68,0.12)}
+  .search-icon{position:absolute;left:0.9rem;top:50%;transform:translateY(-50%);font-size:0.9rem;pointer-events:none}
+  select{
+    padding:0.65rem 2rem 0.65rem 0.9rem;
+    border:1px solid var(--border);border-radius:50px;
+    font-family:inherit;font-size:0.875rem;
+    background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%235A6475' d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.75rem center;
+    -webkit-appearance:none;appearance:none;
+    color:var(--ink);cursor:pointer;outline:none;
+    transition:border-color var(--transition);
+  }
+  select:focus{border-color:var(--green-mid)}
+  .controls-count{
+    font-size:0.8rem;color:var(--muted);
+    white-space:nowrap;margin-left:auto;
+  }
+  .controls-count strong{color:var(--green-deep)}
+
+  /* VIEW TOGGLE */
+  .view-toggle{display:flex;gap:0.25rem;background:var(--cream);border:1px solid var(--border);border-radius:50px;padding:3px}
+  .view-btn{
+    width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+    border-radius:50px;border:none;background:transparent;cursor:pointer;font-size:0.85rem;
+    transition:all var(--transition);color:var(--muted);
+  }
+  .view-btn.active{background:var(--green-deep);color:var(--white)}
+
+  /* MAIN LAYOUT */
+  .main{max-width:1140px;margin:2.5rem auto;padding:0 5%}
+
+  /* FILTER CHIPS */
+  .filter-chips{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:2rem}
+  .chip{
+    padding:0.35rem 0.9rem;border-radius:50px;font-size:0.78rem;font-weight:500;
+    border:1.5px solid var(--border);cursor:pointer;transition:all var(--transition);
+    background:transparent;color:var(--muted);
+    white-space:nowrap;
+  }
+  .chip:hover{border-color:var(--green-mid);color:var(--green-deep)}
+  .chip.active{background:var(--green-deep);color:var(--white);border-color:var(--green-deep)}
+
+  /* CARD GRID */
+  .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.25rem}
+  .cards-list{display:flex;flex-direction:column;gap:0.75rem}
+
+  /* TRAINING CARD */
+  .train-card{
+    background:var(--white);border:1px solid var(--border);border-radius:var(--r);
+    padding:1.5rem;
+    transition:all var(--transition);
+    position:relative;overflow:hidden;
+    animation:fadeIn 0.4s ease both;
+  }
+  @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .train-card::before{
+    content:'';position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:var(--green-mid);
+    transition:width var(--transition);
+  }
+  .train-card:hover{box-shadow:var(--shadow);transform:translateY(-2px);border-color:var(--green-light)}
+  .train-card:hover::before{width:6px;background:var(--gold)}
+  .train-card.hidden{display:none}
+
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:0.75rem;margin-bottom:0.85rem}
+  .card-subject{font-weight:600;color:var(--ink);font-size:0.95rem;line-height:1.4;flex:1}
+  .card-grade{
+    flex-shrink:0;font-size:0.72rem;font-weight:700;
+    padding:0.2rem 0.65rem;border-radius:20px;
+  }
+  .grade-aplus{background:#FEF9EC;color:#8B6218;border:1px solid #F0D9A8}
+  .grade-a{background:#E8F4F0;color:var(--green-mid);border:1px solid #B8DDD4}
+  .grade-comp{background:#F0F4FF;color:#3B52A0;border:1px solid #C5CEFF}
+  .grade-first{background:#FFF0F0;color:#B03030;border:1px solid #FFCECE}
+  .grade-other{background:var(--cream);color:var(--muted);border:1px solid var(--border)}
+
+  .card-org{
+    display:flex;align-items:center;gap:0.45rem;
+    font-size:0.82rem;color:var(--muted);margin-bottom:0.45rem;
+  }
+  .card-duration{
+    display:flex;align-items:center;gap:0.45rem;
+    font-size:0.8rem;color:var(--muted);
+  }
+  .card-dept{
+    margin-top:0.85rem;padding-top:0.85rem;border-top:1px solid var(--border);
+    display:flex;gap:0.5rem;flex-wrap:wrap;
+  }
+  .dept-tag{
+    font-size:0.72rem;font-weight:600;letter-spacing:0.04em;
+    padding:0.2rem 0.6rem;border-radius:20px;
+    background:var(--green-light);color:var(--green-mid);
+  }
+  .dept-tag.ict{background:#E8F4F0;color:#155E45}
+  .dept-tag.moe{background:#FEF9EC;color:#7A5316}
+  .dept-tag.ict-div{background:#F0F0FF;color:#3B3BA0}
+  .dept-tag.scout{background:#FFF4E8;color:#8B4513}
+  .dept-tag.welfare{background:#F5E8FF;color:#6B2380}
+  .dept-tag.private{background:#E8F8FF;color:#1560A0}
+
+  /* LIST VIEW */
+  .cards-list .train-card{padding:1.1rem 1.5rem}
+  .cards-list .train-card::before{display:none}
+  .cards-list .card-dept{margin-top:0.5rem;padding-top:0.5rem}
+
+  /* EMPTY STATE */
+  .empty-state{
+    text-align:center;padding:4rem 2rem;color:var(--muted);
+    display:none;
+  }
+  .empty-state.show{display:block}
+  .empty-state-icon{font-size:3rem;margin-bottom:1rem}
+
+  /* FOOTER */
+  footer{
+    background:var(--green-deep);text-align:center;
+    padding:1.5rem 5%;margin-top:4rem;
+    font-size:0.8rem;color:rgba(255,255,255,0.35);
+  }
+  footer a{color:var(--gold);opacity:0.7}
+
+  /* RESPONSIVE */
+  @media(max-width:680px){
+    .controls-inner{flex-direction:column;align-items:stretch}
+    .cards-grid{grid-template-columns:1fr}
+    .hero-stats-row{gap:1.5rem}
+    .controls-count{margin-left:0}
+    .view-toggle{align-self:flex-end}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">M. <span>Asadullah</span></div>
+    <div class="nav-links">
+      <a href="index.html">← Home</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#achievements">Achievements</a>
+      <a href="trainings.html" class="active">Trainings</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Trainings</div>
+    <h1 class="page-title">Professional Trainings</h1>
+    <p class="page-sub">A complete record of my professional development across ICT, education, design, scouting, and more — spanning nearly two decades of continuous learning.</p>
+    <div class="hero-stats-row">
+      <div class="hstat"><div class="hstat-num">23</div><div class="hstat-label">Total Trainings</div></div>
+      <div class="hstat"><div class="hstat-num">7+</div><div class="hstat-label">Departments</div></div>
+      <div class="hstat"><div class="hstat-num">2008–2026</div><div class="hstat-label">Date Range</div></div>
+      <div class="hstat"><div class="hstat-num">10</div><div class="hstat-label">A+ Grades</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="controls-bar">
+  <div class="controls-inner">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search by subject or organisation…" oninput="filterCards()">
+    </div>
+    <select id="sortSelect" onchange="filterCards()">
+      <option value="newest">Newest First</option>
+      <option value="oldest">Oldest First</option>
+      <option value="az">A–Z by Subject</option>
+      <option value="za">Z–A by Subject</option>
+    </select>
+    <select id="deptSelect" onchange="filterCards()">
+      <option value="">All Departments</option>
+      <option value="Ministry of Education">Ministry of Education</option>
+      <option value="Ministry of ICT">Ministry of ICT / a2i</option>
+      <option value="Ministry of Social Welfare">Ministry of Social Welfare</option>
+      <option value="Bangladesh Technical">Technical Education Board</option>
+      <option value="Creative IT">Creative IT Institute</option>
+      <option value="Bangladesh Scouts">Bangladesh Scouts</option>
+    </select>
+    <select id="gradeSelect" onchange="filterCards()">
+      <option value="">All Grades</option>
+      <option value="A+">A+</option>
+      <option value="A">A</option>
+      <option value="Competent">Competent</option>
+      <option value="First place">First Place</option>
+    </select>
+    <div class="controls-count"><strong id="visibleCount">23</strong> of 23</div>
+    <div class="view-toggle">
+      <button class="view-btn active" id="gridBtn" onclick="setView('grid')" title="Grid view">⊞</button>
+      <button class="view-btn" id="listBtn" onclick="setView('list')" title="List view">☰</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="filter-chips" id="filterChips">
+    <button class="chip active" onclick="setChip(this,'')">All Topics</button>
+    <button class="chip" onclick="setChip(this,'ICT')">ICT &amp; Computing</button>
+    <button class="chip" onclick="setChip(this,'Design')">Design</button>
+    <button class="chip" onclick="setChip(this,'Language')">Language</button>
+    <button class="chip" onclick="setChip(this,'Teacher')">Teacher Training</button>
+    <button class="chip" onclick="setChip(this,'AI')">AI &amp; Innovation</button>
+    <button class="chip" onclick="setChip(this,'Scout')">Scouting</button>
+    <button class="chip" onclick="setChip(this,'Hardware')">Hardware</button>
+  </div>
+
+  <div class="cards-grid" id="cardsContainer">
+    <!-- Cards injected by JS -->
+  </div>
+  <div class="empty-state" id="emptyState">
+    <div class="empty-state-icon">🔎</div>
+    <p>No trainings match your filters. Try adjusting your search.</p>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Muhammad Asadullah · <a href="index.html">Back to Portfolio</a></p>
+</footer>
+
+<script>
+const trainings = [
+  {
+    subject:"Information and Communication Technology",
+    org:"Ministry of Education, NACTAR, Bogura, Bangladesh",
+    duration:"7 April 2018 – 6 May 2018",
+    grade:"A+",
+    year:2018,yearSort:20180407,
+    dept:"Ministry of Education",
+    tags:["ICT","Teacher"]
+  },
+  {
+    subject:"Computer Training Course",
+    org:"Ministry of Education, HSTTI, Cumilla, Bangladesh",
+    duration:"4 Dec 2024 – 30 Dec 2024",
+    grade:"A+",
+    year:2024,yearSort:20241204,
+    dept:"Ministry of Education",
+    tags:["ICT"]
+  },
+  {
+    subject:"Video Editing",
+    org:"Ministry of Education, NACTAR, Bogura, Bangladesh",
+    duration:"March 2021",
+    grade:"Competent",
+    year:2021,yearSort:20210301,
+    dept:"Ministry of Education",
+    tags:["ICT","Design"]
+  },
+  {
+    subject:"Training on ICT Course for College Level Teachers",
+    org:"Ministry of Education, NAEM, Dhaka, Bangladesh",
+    duration:"7 Dec 2021 – 27 Dec 2021",
+    grade:"A+",
+    year:2021,yearSort:20211207,
+    dept:"Ministry of Education",
+    tags:["ICT","Teacher"]
+  },
+  {
+    subject:"Android App Development",
+    org:"Ministry of Education, NACTAR, Bogura, Bangladesh",
+    duration:"19 Jan 2023 – 7 Mar 2023",
+    grade:"Competent",
+    year:2023,yearSort:20230119,
+    dept:"Ministry of Education",
+    tags:["ICT"]
+  },
+  {
+    subject:"Computer Hardware",
+    org:"Ministry of Social Welfare, Kishoreganj, Bangladesh",
+    duration:"July 2008 – December 2008",
+    grade:"A+",
+    year:2008,yearSort:20080701,
+    dept:"Ministry of Social Welfare",
+    tags:["Hardware"]
+  },
+  {
+    subject:"Computer Hardware & Troubleshooting",
+    org:"Ministry of Education, TTC, Sylhet, Bangladesh",
+    duration:"2 Feb 2018 – 4 Feb 2018",
+    grade:"Competent",
+    year:2018,yearSort:20180202,
+    dept:"Ministry of Education",
+    tags:["Hardware","ICT"]
+  },
+  {
+    subject:"Digital Content Development Training",
+    org:"Ministry of Education, TTC, Sylhet, Bangladesh",
+    duration:"2 Feb 2013 – 13 Feb 2013",
+    grade:"Competent",
+    year:2013,yearSort:20130202,
+    dept:"Ministry of Education",
+    tags:["ICT","Design"]
+  },
+  {
+    subject:"C Programming Language",
+    org:"Ministry of Education, NACTAR, Bogura, Bangladesh",
+    duration:"9 April 2018 – 6 May 2018",
+    grade:"Competent",
+    year:2018,yearSort:20180409,
+    dept:"Ministry of Education",
+    tags:["ICT"]
+  },
+  {
+    subject:"Refresher Training of Trainers – RTOT-1",
+    org:"Ministry of Education, ICT Project, Dhaka, Bangladesh",
+    duration:"16 Feb 2020 – 18 Feb 2020",
+    grade:"Competent",
+    year:2020,yearSort:20200216,
+    dept:"Ministry of Education",
+    tags:["ICT","Teacher"]
+  },
+  {
+    subject:"Refresher Training of Trainers – RTOT-2",
+    org:"Ministry of Education, ICT Project, Dhaka, Bangladesh",
+    duration:"20 Aug 2024 – 22 Aug 2024",
+    grade:"Competent",
+    year:2024,yearSort:20240820,
+    dept:"Ministry of Education",
+    tags:["ICT","Teacher"]
+  },
+  {
+    subject:"Subject Based Teacher's Training",
+    org:"Ministry of Education, HSTTI, Cumilla, Bangladesh",
+    duration:"13 Feb 2016 – 23 Apr 2016",
+    grade:"A+",
+    year:2016,yearSort:20160213,
+    dept:"Ministry of Education",
+    tags:["Teacher"]
+  },
+  {
+    subject:"Lab-Equipment Operation & Computer Application Training",
+    org:"Ministry of Education, FLTC Project, Dhaka, Bangladesh",
+    duration:"5 Aug 2008 – 14 Aug 2008",
+    grade:"A",
+    year:2008,yearSort:20080805,
+    dept:"Ministry of Education",
+    tags:["ICT","Hardware"]
+  },
+  {
+    subject:"2nd Round of Multimedia Content Competition",
+    org:"Access to Information (a2i) Programme, Dhaka",
+    duration:"25 March 2014",
+    grade:"4th Place",
+    year:2014,yearSort:20140325,
+    dept:"Ministry of ICT",
+    tags:["ICT","Design","AI"]
+  },
+  {
+    subject:"Arabic Language Training",
+    org:"Ministry of Education, FLTC Project, Dhaka, Bangladesh",
+    duration:"July 2008 – September 2008",
+    grade:"A+",
+    year:2008,yearSort:20080702,
+    dept:"Ministry of Education",
+    tags:["Language"]
+  },
+  {
+    subject:"Search Engine Optimization (SEO)",
+    org:"Ministry of Information & Communication Technology",
+    duration:"7 April 2013 – 11 April 2013",
+    grade:"Competent",
+    year:2013,yearSort:20130407,
+    dept:"Ministry of ICT",
+    tags:["ICT"]
+  },
+  {
+    subject:"Basic Teacher's Training",
+    org:"Access to Information Programme, Prime Minister's Office",
+    duration:"15 April 2018 – 22 April 2018",
+    grade:"Competent",
+    year:2018,yearSort:20180415,
+    dept:"Ministry of ICT",
+    tags:["Teacher","AI"]
+  },
+  {
+    subject:"Best Content Developer of the Week",
+    org:"Access to Information (a2i) Programme, Dhaka",
+    duration:"2017",
+    grade:"First place",
+    year:2017,yearSort:20170101,
+    dept:"Ministry of ICT",
+    tags:["ICT","Design"]
+  },
+  {
+    subject:"Graphic Design Level 1",
+    org:"Bangladesh Technical Education Board",
+    duration:"26 February 2020",
+    grade:"Competent",
+    year:2020,yearSort:20200226,
+    dept:"Bangladesh Technical",
+    tags:["Design"]
+  },
+  {
+    subject:"Graphic Design NTVQF",
+    org:"Creative IT Institute",
+    duration:"22 Feb 2020 – 25 Feb 2020",
+    grade:"Competent",
+    year:2020,yearSort:20200222,
+    dept:"Creative IT",
+    tags:["Design"]
+  },
+  {
+    subject:"Uses of Artificial Intelligence (AI) in Education",
+    org:"Aspire to Innovate (a2i) Programme, ICT Division",
+    duration:"18 May 2026 – 20 May 2026",
+    grade:"Competent",
+    year:2026,yearSort:20260518,
+    dept:"Ministry of ICT",
+    tags:["AI","Teacher"]
+  },
+  {
+    subject:"378th Orientation Course on Scouting",
+    org:"Bangladesh Scouts Rover Region",
+    duration:"November 16, 2024",
+    grade:"Completed",
+    year:2024,yearSort:20241116,
+    dept:"Bangladesh Scouts",
+    tags:["Scout"]
+  },
+  {
+    subject:"406th Rover Scout Unit Leader Basic Course",
+    org:"Bangladesh Scouts Rover Region",
+    duration:"9 Apr 2026 – 13 Apr 2026",
+    grade:"Competent",
+    year:2026,yearSort:20260409,
+    dept:"Bangladesh Scouts",
+    tags:["Scout"]
+  }
+];
+
+const deptTagClass = {
+  "Ministry of Education":"moe",
+  "Ministry of ICT":"ict-div",
+  "Ministry of Social Welfare":"welfare",
+  "Bangladesh Technical":"ict",
+  "Creative IT":"private",
+  "Bangladesh Scouts":"scout"
+};
+const deptShort = {
+  "Ministry of Education":"Min. of Education",
+  "Ministry of ICT":"ICT / a2i",
+  "Ministry of Social Welfare":"Social Welfare",
+  "Bangladesh Technical":"Tech. Edu. Board",
+  "Creative IT":"Creative IT",
+  "Bangladesh Scouts":"Bangladesh Scouts"
+};
+
+function gradeClass(g){
+  if(g==="A+") return "grade-aplus";
+  if(g==="A") return "grade-a";
+  if(g.toLowerCase().includes("first")||g.includes("1st")) return "grade-first";
+  if(g==="Competent"||g==="Completed") return "grade-comp";
+  return "grade-other";
+}
+
+let currentChip="",currentView="grid";
+
+function setView(v){
+  currentView=v;
+  const c=document.getElementById('cardsContainer');
+  if(v==='list'){c.className='cards-list';document.getElementById('gridBtn').classList.remove('active');document.getElementById('listBtn').classList.add('active');}
+  else{c.className='cards-grid';document.getElementById('listBtn').classList.remove('active');document.getElementById('gridBtn').classList.add('active');}
+}
+
+function setChip(el,tag){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  currentChip=tag;
+  filterCards();
+}
+
+function renderCards(data){
+  const c=document.getElementById('cardsContainer');
+  c.innerHTML='';
+  data.forEach((t,i)=>{
+    const div=document.createElement('div');
+    div.className='train-card';
+    div.style.animationDelay=(i*0.03)+'s';
+    div.innerHTML=`
+      <div class="card-top">
+        <div class="card-subject">${t.subject}</div>
+        <span class="card-grade ${gradeClass(t.grade)}">${t.grade}</span>
+      </div>
+      <div class="card-org">🏛️ ${t.org}</div>
+      <div class="card-duration">📅 ${t.duration}</div>
+      <div class="card-dept">
+        <span class="dept-tag ${deptTagClass[t.dept]||''}">${deptShort[t.dept]||t.dept}</span>
+        ${t.tags.map(tag=>`<span class="dept-tag" style="background:var(--cream);color:var(--muted)">${tag}</span>`).join('')}
+      </div>
+    `;
+    c.appendChild(div);
+  });
+  document.getElementById('visibleCount').textContent=data.length;
+  document.getElementById('emptyState').classList.toggle('show',data.length===0);
+}
+
+function filterCards(){
+  const search=document.getElementById('searchInput').value.toLowerCase();
+  const sort=document.getElementById('sortSelect').value;
+  const dept=document.getElementById('deptSelect').value;
+  const grade=document.getElementById('gradeSelect').value;
+
+  let data=[...trainings];
+
+  // filter
+  data=data.filter(t=>{
+    const matchSearch=!search||(t.subject.toLowerCase().includes(search)||t.org.toLowerCase().includes(search));
+    const matchDept=!dept||t.dept.includes(dept);
+    const matchGrade=!grade||t.grade.includes(grade);
+    const matchChip=!currentChip||t.tags.includes(currentChip);
+    return matchSearch&&matchDept&&matchGrade&&matchChip;
+  });
+
+  // sort
+  if(sort==='newest') data.sort((a,b)=>b.yearSort-a.yearSort);
+  else if(sort==='oldest') data.sort((a,b)=>a.yearSort-b.yearSort);
+  else if(sort==='az') data.sort((a,b)=>a.subject.localeCompare(b.subject));
+  else if(sort==='za') data.sort((a,b)=>b.subject.localeCompare(a.subject));
+
+  renderCards(data);
+}
+
+// Init – default: newest first
+document.getElementById('sortSelect').value='newest';
+filterCards();
+</script>
+</body>
+</html>

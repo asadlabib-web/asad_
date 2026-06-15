@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Asadullah — Educator & Scholar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ── TOKENS ─────────────────────────────────────────────────── */
+  :root{
+    --green-deep:#0D3B2E;
+    --green-mid:#1A5C44;
+    --green-light:#E8F4F0;
+    --gold:#C5922D;
+    --gold-light:#F0D9A8;
+    --cream:#F7F4EE;
+    --ink:#1A1A1A;
+    --muted:#5A6475;
+    --border:#D9D4C8;
+    --white:#FFFFFF;
+    --r:0.75rem;
+    --shadow:0 4px 24px rgba(13,59,46,0.08);
+    --shadow-lg:0 12px 48px rgba(13,59,46,0.14);
+    --transition:0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* ── RESET ───────────────────────────────────────────────────── */
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ul{list-style:none}
+
+  /* ── GEOMETRIC PATTERN (SVG inline bg) ───────────────────────── */
+  .pattern-bg{
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30Z'/%3E%3Cpath d='M30 10 L50 30 L30 50 L10 30Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* ── NAV ─────────────────────────────────────────────────────── */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:0 5%;
+    transition:background var(--transition),box-shadow var(--transition);
+  }
+  nav.scrolled{background:var(--green-deep);box-shadow:0 2px 16px rgba(0,0,0,0.25)}
+  .nav-inner{
+    max-width:1140px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    height:70px;
+  }
+  .nav-logo{
+    font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;
+    color:var(--white);letter-spacing:0.02em;
+  }
+  .nav-logo span{color:var(--gold)}
+  .nav-links{display:flex;gap:2rem;align-items:center}
+  .nav-links a{
+    color:rgba(255,255,255,0.85);font-size:0.875rem;font-weight:500;
+    letter-spacing:0.04em;text-transform:uppercase;
+    transition:color var(--transition);
+    padding-bottom:2px;border-bottom:2px solid transparent;
+  }
+  .nav-links a:hover,.nav-links a.active{color:var(--gold);border-bottom-color:var(--gold)}
+  .nav-cta{
+    background:var(--gold);color:var(--green-deep)!important;border:none!important;
+    padding:0.5rem 1.25rem;border-radius:4px;font-weight:600!important;
+    transition:background var(--transition),transform var(--transition)!important;
+  }
+  .nav-cta:hover{background:#D4A040;transform:translateY(-1px);border-bottom-color:transparent!important}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+  .hamburger span{width:24px;height:2px;background:white;border-radius:2px;transition:var(--transition)}
+
+  /* ── HERO ─────────────────────────────────────────────────────── */
+  #hero{
+    background:var(--green-deep);
+    min-height:100vh;
+    display:flex;align-items:center;
+    padding:100px 5% 60px;
+    position:relative;overflow:hidden;
+  }
+  /* Animated circle accent */
+  #hero::before{
+    content:'';position:absolute;
+    right:-180px;top:-180px;
+    width:600px;height:600px;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(197,146,45,0.12) 0%,transparent 70%);
+    animation:pulse 6s ease-in-out infinite;
+  }
+  #hero::after{
+    content:'';position:absolute;
+    left:-100px;bottom:-100px;
+    width:400px;height:400px;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(26,92,68,0.4) 0%,transparent 70%);
+  }
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:0.7}}
+
+  .hero-inner{
+    max-width:1140px;margin:0 auto;width:100%;
+    display:grid;grid-template-columns:1fr auto;gap:5rem;align-items:center;
+    position:relative;z-index:1;
+  }
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:0.6rem;
+    font-size:0.75rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:1.25rem;
+  }
+  .hero-eyebrow::before{content:'';width:32px;height:2px;background:var(--gold);border-radius:1px}
+  .hero-title{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2.5rem,5vw,4rem);
+    font-weight:700;
+    color:var(--white);
+    line-height:1.15;
+    margin-bottom:0.5rem;
+  }
+  .hero-title em{
+    font-style:italic;
+    color:var(--gold-light);
+  }
+  .hero-subtitle{
+    font-size:1.1rem;font-weight:400;
+    color:rgba(255,255,255,0.7);
+    margin-bottom:2rem;
+  }
+  .hero-stats{
+    display:flex;gap:2.5rem;margin-bottom:2.5rem;
+    flex-wrap:wrap;
+  }
+  .hero-stat-num{
+    font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold);
+  }
+  .hero-stat-label{font-size:0.8rem;color:rgba(255,255,255,0.6);letter-spacing:0.05em;text-transform:uppercase}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:0.5rem;
+    padding:0.8rem 1.75rem;border-radius:4px;font-weight:600;font-size:0.9rem;
+    transition:all var(--transition);cursor:pointer;border:none;
+  }
+  .btn-primary{background:var(--gold);color:var(--green-deep)}
+  .btn-primary:hover{background:#D4A040;transform:translateY(-2px);box-shadow:0 8px 24px rgba(197,146,45,0.3)}
+  .btn-outline{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,0.35)}
+  .btn-outline:hover{background:rgba(255,255,255,0.07);border-color:var(--white)}
+
+  /* Photo frame */
+  .hero-photo-wrap{position:relative;flex-shrink:0}
+  .hero-photo-ring{
+    width:320px;height:320px;
+    border-radius:50%;
+    padding:6px;
+    background:conic-gradient(from 90deg,var(--gold) 0%,var(--green-mid) 50%,var(--gold) 100%);
+    animation:spin 12s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hero-photo-inner{
+    width:100%;height:100%;border-radius:50%;
+    background:var(--green-deep);
+    padding:4px;
+  }
+  .hero-photo{
+    width:100%;height:100%;border-radius:50%;
+    object-fit:cover;object-position:center top;
+  }
+  .hero-badge{
+    position:absolute;bottom:16px;right:-8px;
+    background:var(--white);border-radius:12px;
+    padding:0.6rem 1rem;
+    display:flex;align-items:center;gap:0.5rem;
+    box-shadow:var(--shadow-lg);
+    animation:float 3s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .hero-badge-icon{font-size:1.25rem}
+  .hero-badge-text{font-size:0.8rem;font-weight:600;color:var(--green-deep);line-height:1.2}
+  .hero-badge-sub{font-size:0.7rem;color:var(--muted);font-weight:400}
+
+  /* ── SECTION COMMONS ─────────────────────────────────────────── */
+  section{padding:90px 5%}
+  .section-inner{max-width:1140px;margin:0 auto}
+  .section-eyebrow{
+    font-size:0.72rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:0.75rem;
+    display:flex;align-items:center;gap:0.5rem;
+  }
+  .section-eyebrow::before{content:'';width:24px;height:2px;background:var(--gold);border-radius:1px}
+  .section-title{
+    font-family:'Playfair Display',serif;font-size:clamp(1.75rem,3vw,2.5rem);
+    font-weight:700;color:var(--green-deep);line-height:1.2;margin-bottom:3rem;
+  }
+
+  /* ── ABOUT ───────────────────────────────────────────────────── */
+  #about{background:var(--white)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+  .about-text p{color:var(--muted);line-height:1.85;margin-bottom:1.25rem;font-size:0.975rem}
+  .about-text p:first-child{font-size:1.05rem;color:var(--ink);font-weight:500}
+  .about-details{display:grid;gap:0.75rem;margin-top:2rem}
+  .about-detail{display:flex;gap:0.75rem;align-items:flex-start;font-size:0.875rem}
+  .about-detail-label{min-width:110px;color:var(--muted);font-weight:500}
+  .about-detail-val{color:var(--ink);font-weight:400}
+  .lang-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem}
+  .lang-card{
+    background:var(--cream);border-radius:var(--r);padding:1.25rem 1rem;text-align:center;
+    border:1px solid var(--border);transition:transform var(--transition),box-shadow var(--transition);
+  }
+  .lang-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .lang-name{font-weight:700;color:var(--green-deep);margin-bottom:0.25rem}
+  .lang-level{font-size:0.8rem;color:var(--muted)}
+
+  /* ── EDUCATION ───────────────────────────────────────────────── */
+  #education{background:var(--cream)}
+  .edu-timeline{position:relative;padding-left:2rem}
+  .edu-timeline::before{
+    content:'';position:absolute;left:0;top:8px;bottom:0;
+    width:2px;background:linear-gradient(to bottom,var(--gold),var(--green-light));
+  }
+  .edu-item{
+    position:relative;margin-bottom:2.5rem;
+    opacity:0;transform:translateX(-20px);transition:all 0.5s ease;
+  }
+  .edu-item.visible{opacity:1;transform:translateX(0)}
+  .edu-item::before{
+    content:'';position:absolute;left:-2.5rem;top:6px;
+    width:14px;height:14px;border-radius:50%;
+    background:var(--gold);border:3px solid var(--cream);
+    box-shadow:0 0 0 3px var(--gold);
+  }
+  .edu-year{
+    font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:0.35rem;
+  }
+  .edu-degree{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:500;color:var(--green-deep);margin-bottom:0.25rem}
+  .edu-inst{font-size:0.875rem;color:var(--muted)}
+
+  /* ── EXPERIENCE ──────────────────────────────────────────────── */
+  #experience{background:var(--green-deep) url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+  #experience .section-title{color:var(--white)}
+  .exp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+  .exp-card{
+    background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+    border-radius:var(--r);padding:2rem;
+    transition:all var(--transition);
+    opacity:0;transform:translateY(20px);
+  }
+  .exp-card.visible{opacity:1;transform:translateY(0)}
+  .exp-card:hover{background:rgba(255,255,255,0.09);border-color:var(--gold);transform:translateY(-4px)}
+  .exp-icon{font-size:2rem;margin-bottom:1rem}
+  .exp-role{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--white);margin-bottom:0.35rem}
+  .exp-org{font-size:0.85rem;color:var(--gold);margin-bottom:0.5rem;font-weight:500}
+  .exp-duration{
+    display:inline-block;font-size:0.72rem;color:rgba(255,255,255,0.55);
+    background:rgba(255,255,255,0.07);padding:0.2rem 0.7rem;border-radius:20px;
+    margin-bottom:1rem;
+  }
+  .exp-desc{font-size:0.875rem;color:rgba(255,255,255,0.65);line-height:1.7}
+
+  /* ── SKILLS ──────────────────────────────────────────────────── */
+  #skills{background:var(--white)}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem}
+  .skill-pill{
+    display:flex;align-items:center;gap:0.75rem;
+    background:var(--cream);border:1px solid var(--border);
+    border-radius:50px;padding:0.7rem 1.25rem;
+    font-size:0.875rem;font-weight:500;color:var(--green-deep);
+    transition:all var(--transition);
+    opacity:0;transform:scale(0.92);
+  }
+  .skill-pill.visible{opacity:1;transform:scale(1)}
+  .skill-pill:hover{background:var(--green-light);border-color:var(--green-mid);transform:scale(1.03)}
+  .skill-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0}
+
+  /* ── ACHIEVEMENTS ────────────────────────────────────────────── */
+  #achievements{background:var(--cream)}
+  .achiev-highlight{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;
+    margin-bottom:3rem;
+  }
+  .achiev-big{
+    background:linear-gradient(135deg,var(--green-deep),var(--green-mid));
+    border-radius:var(--r);padding:2rem;text-align:center;color:var(--white);
+    transition:transform var(--transition);
+    opacity:0;transform:translateY(20px);
+  }
+  .achiev-big.visible{opacity:1;transform:translateY(0)}
+  .achiev-big:hover{transform:translateY(-6px)}
+  .achiev-big-num{font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--gold);font-weight:700}
+  .achiev-big-label{font-size:0.875rem;color:rgba(255,255,255,0.75);margin-top:0.25rem}
+
+  .achiev-table{width:100%;border-collapse:collapse;font-size:0.875rem}
+  .achiev-table th{
+    background:var(--green-deep);color:var(--white);
+    text-align:left;padding:0.85rem 1rem;font-weight:500;font-size:0.78rem;letter-spacing:0.05em;text-transform:uppercase;
+  }
+  .achiev-table th:first-child{border-radius:8px 0 0 0}
+  .achiev-table th:last-child{border-radius:0 8px 0 0}
+  .achiev-table td{padding:0.85rem 1rem;border-bottom:1px solid var(--border);color:var(--ink)}
+  .achiev-table tr:last-child td{border-bottom:none}
+  .achiev-table tr:hover td{background:var(--green-light)}
+  .badge-gold{
+    display:inline-block;background:var(--gold-light);color:#8B6218;
+    font-size:0.72rem;font-weight:600;padding:0.2rem 0.6rem;border-radius:20px;
+  }
+
+  /* ── CONTACT STRIP ────────────────────────────────────────────── */
+  #contact{
+    background:var(--green-deep);
+    text-align:center;padding:70px 5%;
+  }
+  #contact .section-eyebrow{justify-content:center;color:rgba(197,146,45,0.9)}
+  #contact .section-eyebrow::before{background:rgba(197,146,45,0.5)}
+  #contact .section-title{color:var(--white);margin-bottom:1.25rem}
+  .contact-sub{color:rgba(255,255,255,0.6);margin-bottom:2.5rem;font-size:0.975rem}
+  .contact-pills{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+  .contact-pill{
+    display:flex;align-items:center;gap:0.6rem;
+    background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);
+    border-radius:50px;padding:0.65rem 1.5rem;
+    color:rgba(255,255,255,0.85);font-size:0.875rem;
+    transition:all var(--transition);
+  }
+  .contact-pill:hover{background:rgba(197,146,45,0.15);border-color:var(--gold);color:var(--gold)}
+
+  /* ── FOOTER ──────────────────────────────────────────────────── */
+  footer{
+    background:#07251B;text-align:center;
+    padding:1.5rem 5%;
+    font-size:0.8rem;color:rgba(255,255,255,0.35);
+  }
+  footer a{color:var(--gold);opacity:0.7}
+
+  /* ── TRAININGS TEASER ─────────────────────────────────────────── */
+  .trainings-teaser{
+    background:linear-gradient(135deg,var(--green-light),var(--cream));
+    border:1px solid var(--border);border-radius:var(--r);
+    padding:2.5rem;text-align:center;margin-top:3rem;
+  }
+  .trainings-teaser h3{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--green-deep);margin-bottom:0.75rem}
+  .trainings-teaser p{color:var(--muted);margin-bottom:1.5rem}
+  .trainings-count{
+    display:inline-flex;align-items:center;gap:0.5rem;
+    background:var(--green-deep);color:var(--white);
+    border-radius:50px;padding:0.35rem 1rem;font-size:0.8rem;font-weight:600;margin-bottom:1.5rem;
+  }
+
+  /* ── SCROLL REVEAL ───────────────────────────────────────────── */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.6s ease,transform 0.6s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  /* ── MOBILE NAV ──────────────────────────────────────────────── */
+  @media(max-width:768px){
+    .hamburger{display:flex}
+    .nav-links{
+      display:none;flex-direction:column;
+      position:fixed;top:70px;left:0;right:0;
+      background:var(--green-deep);padding:1.5rem 5%;gap:1.25rem;
+      border-top:1px solid rgba(255,255,255,0.1);
+    }
+    .nav-links.open{display:flex}
+    .hero-inner{grid-template-columns:1fr;text-align:center}
+    .hero-photo-wrap{display:flex;justify-content:center;order:-1}
+    .hero-photo-ring{width:220px;height:220px}
+    .hero-stats{justify-content:center}
+    .hero-btns{justify-content:center}
+    .about-grid{grid-template-columns:1fr;gap:2.5rem}
+    .lang-grid{grid-template-columns:repeat(3,1fr)}
+    .hero-eyebrow{justify-content:center}
+  }
+  @media(max-width:480px){
+    .hero-photo-ring{width:180px;height:180px}
+    .skills-grid{grid-template-columns:1fr 1fr}
+    .achiev-table{display:block;overflow-x:auto}
+  }
+
+  /* ── SCROLL PROGRESS BAR ─────────────────────────────────────── */
+  #progress{
+    position:fixed;top:0;left:0;height:3px;
+    background:linear-gradient(90deg,var(--gold),var(--green-mid));
+    width:0%;z-index:200;transition:width 0.1s linear;
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">M. <span>Asadullah</span></div>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#achievements">Achievements</a>
+      <a href="trainings.html" class="nav-cta">Trainings</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Educator · Scholar · Trainer</div>
+      <h1 class="hero-title">Muhammad<br><em>Asadullah</em></h1>
+      <p class="hero-subtitle">Assistant Professor &amp; Master Trainer of Trainers<br>Syed Shah Mostafa College, Moulvibazar</p>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num" data-count="16">0</div>
+          <div class="hero-stat-label">Years Teaching</div>
+        </div>
+        <div>
+          <div class="hero-stat-num" data-count="23">0</div>
+          <div class="hero-stat-label">Trainings Completed</div>
+        </div>
+        <div>
+          <div class="hero-stat-num" data-count="19">0</div>
+          <div class="hero-stat-label">Awards Won</div>
+        </div>
+      </div>
+      <div class="hero-btns">
+        <a href="#about" class="btn btn-primary">Explore Profile ↓</a>
+        <a href="trainings.html" class="btn btn-outline">View All Trainings →</a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-ring">
+        <div class="hero-photo-inner">
+          <img src="asad-photo.jpg" alt="Muhammad Asadullah" class="hero-photo">
+        </div>
+      </div>
+      <div class="hero-badge">
+        <span class="hero-badge-icon">🏆</span>
+        <div>
+          <div class="hero-badge-text">Best Class Teacher</div>
+          <div class="hero-badge-sub">District Level · 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-eyebrow">About Me</div>
+        <h2 class="section-title">A Life Dedicated<br>to Education</h2>
+        <p>With over 16 years of dedicated service as an educator, I have devoted my career to bridging Islamic scholarship with modern technology and pedagogy. My journey spans from Quranic recitation competitions to becoming a Master Trainer of Trainers in ICT for Education.</p>
+        <p>As an Assistant Professor at Syed Shah Mostafa College, Moulvibazar, and a nationally recognized ICT educator, I bring together deep religious knowledge, modern digital skills, and a passion for empowering the next generation of learners.</p>
+        <p>I have represented my institution and district as an ICT District Ambassador and have been honoured multiple times as Best Class Teacher at both upazila and district levels — recognitions that reflect my commitment to transforming classrooms through innovation.</p>
+        <div class="about-details reveal">
+          <div class="about-detail"><span class="about-detail-label">Date of Birth</span><span class="about-detail-val">1 March 1980</span></div>
+          <div class="about-detail"><span class="about-detail-label">Nationality</span><span class="about-detail-val">Bangladeshi</span></div>
+          <div class="about-detail"><span class="about-detail-label">Blood Group</span><span class="about-detail-val">A+ (Positive)</span></div>
+          <div class="about-detail"><span class="about-detail-label">Contact</span><span class="about-detail-val">01712944296</span></div>
+          <div class="about-detail"><span class="about-detail-label">Email</span><span class="about-detail-val">asadlabib@gmail.com</span></div>
+          <div class="about-detail"><span class="about-detail-label">Address</span><span class="about-detail-val">Syed Shah Mostafa College, Moulvibazar</span></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--green-deep);margin-bottom:1.25rem">Language Proficiency</h3>
+        <div class="lang-grid">
+          <div class="lang-card">
+            <div class="lang-name">English</div>
+            <div class="lang-level">Spoken · Written · Listening</div>
+          </div>
+          <div class="lang-card">
+            <div class="lang-name">বাংলা</div>
+            <div class="lang-level">Spoken · Written · Listening</div>
+          </div>
+          <div class="lang-card">
+            <div class="lang-name">عربي</div>
+            <div class="lang-level">Spoken · Written · Listening</div>
+          </div>
+        </div>
+
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--green-deep);margin:2.5rem 0 1.25rem">General Experience</h3>
+        <div style="display:flex;flex-direction:column;gap:0.85rem">
+          <div style="display:flex;align-items:flex-start;gap:0.75rem;background:var(--cream);border-radius:var(--r);padding:1rem 1.25rem;border:1px solid var(--border)">
+            <span style="font-size:1.25rem">💡</span>
+            <div><strong style="color:var(--green-deep);font-size:0.9rem">Microsoft Innovative Expert 2017 (MIE)</strong></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:0.75rem;background:var(--cream);border-radius:var(--r);padding:1rem 1.25rem;border:1px solid var(--border)">
+            <span style="font-size:1.25rem">🌐</span>
+            <div><strong style="color:var(--green-deep);font-size:0.9rem">ICT4E District Ambassador</strong><br><span style="font-size:0.82rem;color:var(--muted)">Moulvibazar · teachers.gov.bd</span></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:0.75rem;background:var(--cream);border-radius:var(--r);padding:1rem 1.25rem;border:1px solid var(--border)">
+            <span style="font-size:1.25rem">🗣️</span>
+            <div><strong style="color:var(--green-deep);font-size:0.9rem">Arabic Language Resource Person</strong><br><span style="font-size:0.82rem;color:var(--muted)">Foreign Language Training Centre, Kishoreganj</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Academic Credentials</div>
+    <h2 class="section-title reveal">Educational Background</h2>
+    <div class="edu-timeline">
+      <div class="edu-item">
+        <div class="edu-year">1999</div>
+        <div class="edu-degree">Master's of Theology &amp; Islamic Studies (M.T.I.S)</div>
+        <div class="edu-inst">Islamic University, Kushtia · Subject: Al-Hadith &amp; Islamic Studies</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">2000</div>
+        <div class="edu-degree">Bachelor of Theology &amp; Islamic Studies — Hon's (B.T.I.S)</div>
+        <div class="edu-inst">Islamic University, Kushtia · Subject: Al-Hadith &amp; Islamic Studies</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">1996</div>
+        <div class="edu-degree">Higher Secondary Certificate — Alim (H.S.C)</div>
+        <div class="edu-inst">Madrasha Board, Dhaka · Abbasia Kamil Madrasha, Muktagacha, Mymensingh</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">1994</div>
+        <div class="edu-degree">Secondary School Certificate — Dakhil (S.S.C)</div>
+        <div class="edu-inst">Madrasha Board, Dhaka · Ghior Senior Madrasa</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">Registration</div>
+        <div class="edu-degree">Non-Government Teachers Registration — College Level</div>
+        <div class="edu-inst">NTRCA · Subject: Arabic and Islamic Studies</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">Diploma</div>
+        <div class="edu-degree">Diploma in Homoeopathic Medicine &amp; Surgery</div>
+        <div class="edu-inst">Bangladesh Homoeopathic Board, Dhaka</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-eyebrow" style="color:rgba(197,146,45,0.9)">Teaching Experience</div>
+    <h2 class="section-title" style="color:var(--white)">Professional Journey</h2>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <div class="exp-icon">🎓</div>
+        <div class="exp-role">Assistant Professor</div>
+        <div class="exp-org">Syed Shah Mostafa College, Moulvibazar</div>
+        <div class="exp-duration">16 years 6 months · Index: 3078598</div>
+        <div class="exp-desc">Teaching Islamic Studies and serving as a cornerstone of the institution's academic community, consistently recognised as Best Class Teacher at upazila and district levels from 2022 to 2026.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🤝</div>
+        <div class="exp-role">Master Trainer of Trainers</div>
+        <div class="exp-org">ICT for Education Project (Phase-II), DSHE</div>
+        <div class="exp-duration">BTT · HIT · AHIT Modules</div>
+        <div class="exp-desc">Trained educators across secondary and higher secondary levels in ICT integration, AI in Education, and modern pedagogical approaches through government-backed national programmes.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">💻</div>
+        <div class="exp-role">Master Trainer — AI in Education</div>
+        <div class="exp-org">a2i Programme, ICT Division, DSHE</div>
+        <div class="exp-duration">Aspire to Innovate (a2i)</div>
+        <div class="exp-desc">Selected as a national-level Master Trainer for Uses of Artificial Intelligence in Education, empowering teachers to integrate AI tools into classroom instruction.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">📡</div>
+        <div class="exp-role">Resource Person (ICT)</div>
+        <div class="exp-org">Nursing Institute, Moulvibazar</div>
+        <div class="exp-duration">10 years 8 months 2 days</div>
+        <div class="exp-desc">Served as an ICT resource person bridging healthcare education with technology, delivering consistent and impactful digital literacy training to nursing students.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🌐</div>
+        <div class="exp-role">ICT4E District Ambassador</div>
+        <div class="exp-org">Teacher's Portal — teachers.gov.bd</div>
+        <div class="exp-duration">Moulvibazar District</div>
+        <div class="exp-desc">Represented Moulvibazar district as an ICT Ambassador, promoting digital content creation, multimedia teaching, and tech adoption among educators.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">📚</div>
+        <div class="exp-role">Arabic Language Trainer</div>
+        <div class="exp-org">Foreign Language Training Centre, Kishoreganj</div>
+        <div class="exp-duration">Resource Person</div>
+        <div class="exp-desc">Delivered Arabic language instruction at the FLTC, combining deep theological knowledge with practical communication training for diverse learners.</div>
+      </div>
+    </div>
+    <div class="trainings-teaser reveal" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1);margin-top:3rem">
+      <h3 style="color:var(--white)">23 Professional Trainings Completed</h3>
+      <p style="color:rgba(255,255,255,0.6)">From ICT and AI to Graphic Design, Android App Development, Scouting, and more — explore the full sortable list.</p>
+      <a href="trainings.html" class="btn btn-primary" style="display:inline-flex">View All Trainings →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Computer &amp; Digital Skills</div>
+    <h2 class="section-title reveal">Technical Expertise</h2>
+    <div class="skills-grid">
+      <div class="skill-pill"><span class="skill-dot"></span>Video Editing</div>
+      <div class="skill-pill"><span class="skill-dot"></span>Audio Editing</div>
+      <div class="skill-pill"><span class="skill-dot"></span>Android App Dev</div>
+      <div class="skill-pill"><span class="skill-dot"></span>Windows OS</div>
+      <div class="skill-pill"><span class="skill-dot"></span>MS Word</div>
+      <div class="skill-pill"><span class="skill-dot"></span>MS Excel</div>
+      <div class="skill-pill"><span class="skill-dot"></span>MS PowerPoint</div>
+      <div class="skill-pill"><span class="skill-dot"></span>C Programming</div>
+      <div class="skill-pill"><span class="skill-dot"></span>SEO</div>
+      <div class="skill-pill"><span class="skill-dot"></span>Graphic Design</div>
+      <div class="skill-pill"><span class="skill-dot"></span>Digital Content</div>
+      <div class="skill-pill"><span class="skill-dot"></span>Hardware &amp; Troubleshooting</div>
+      <div class="skill-pill"><span class="skill-dot"></span>Internet &amp; Research</div>
+      <div class="skill-pill"><span class="skill-dot"></span>AI in Education</div>
+      <div class="skill-pill"><span class="skill-dot"></span>Multimedia Content</div>
+      <div class="skill-pill"><span class="skill-dot"></span>Arabic Calligraphy</div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Achievements</div>
+    <h2 class="section-title reveal">Recognition &amp; Honours</h2>
+    <div class="achiev-highlight">
+      <div class="achiev-big">
+        <div class="achiev-big-num">8×</div>
+        <div class="achiev-big-label">Quran Recitation Champion<br><small style="font-size:0.75rem;opacity:0.7">Upazila · District · University</small></div>
+      </div>
+      <div class="achiev-big">
+        <div class="achiev-big-num">5×</div>
+        <div class="achiev-big-label">Best Class Teacher<br><small style="font-size:0.75rem;opacity:0.7">Ministry of Education</small></div>
+      </div>
+      <div class="achiev-big">
+        <div class="achiev-big-num">1st</div>
+        <div class="achiev-big-label">Multimedia Content 2014<br><small style="font-size:0.75rem;opacity:0.7">Division Level</small></div>
+      </div>
+      <div class="achiev-big">
+        <div class="achiev-big-num">MIE</div>
+        <div class="achiev-big-label">Microsoft Innovative Expert<br><small style="font-size:0.75rem;opacity:0.7">2017</small></div>
+      </div>
+    </div>
+    <div style="overflow-x:auto;border-radius:var(--r);box-shadow:var(--shadow)">
+      <table class="achiev-table">
+        <thead>
+          <tr><th>#</th><th>Achievement</th><th>Organised by</th><th>Date</th><th>Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Reciting the Holy Quran</td><td>Ministry of Cultural Affairs — Upazila Level</td><td>1995</td><td><span class="badge-gold">1st Place</span></td></tr>
+          <tr><td>2</td><td>Reciting the Holy Quran</td><td>Ministry of Cultural Affairs — District Level</td><td>21 Mar 1995</td><td><span class="badge-gold">1st Place</span></td></tr>
+          <tr><td>3</td><td>Reciting the Holy Quran</td><td>Ministry of Cultural Affairs — District Level</td><td>31 Mar 1995</td><td>3rd Place</td></tr>
+          <tr><td>4</td><td>Reciting the Holy Quran</td><td>Ministry of Cultural Affairs — Upazila Level</td><td>1996</td><td>2nd Place</td></tr>
+          <tr><td>5</td><td>Reciting the Holy Quran</td><td>Ministry of Cultural Affairs — District Level</td><td>13 May 1996</td><td>2nd Place</td></tr>
+          <tr><td>6</td><td>Creation of Scientific Instruments</td><td>Ministry of Cultural Affairs — District Level</td><td>13 May 1996</td><td><span class="badge-gold">1st Place</span></td></tr>
+          <tr><td>7</td><td>Reciting the Holy Quran</td><td>Islamic University (Shaheed Ziaur Rahman Hall)</td><td>17 Sep 1997</td><td><span class="badge-gold">1st Place</span></td></tr>
+          <tr><td>8</td><td>Reciting the Holy Quran</td><td>Islamic University</td><td>7 Jul 1998</td><td><span class="badge-gold">1st Place</span></td></tr>
+          <tr><td>9</td><td>Reciting the Holy Quran</td><td>Islamic University</td><td>17 Sep 1999</td><td><span class="badge-gold">1st Place</span></td></tr>
+          <tr><td>10</td><td>Reciting the Holy Quran</td><td>Islamic University</td><td>2002</td><td><span class="badge-gold">1st Place</span></td></tr>
+          <tr><td>11</td><td>Multimedia Content Competition</td><td>Ministry of Education — Division Level</td><td>2014</td><td><span class="badge-gold">1st Place</span></td></tr>
+          <tr><td>12</td><td>Best Content Developer of the Week</td><td>Ministry of Education — National Level</td><td>2017</td><td><span class="badge-gold">1st Place</span></td></tr>
+          <tr><td>13</td><td>Multimedia Content Competition</td><td>Ministry of Education — Division Level</td><td>2018</td><td>Competent</td></tr>
+          <tr><td>14</td><td>Best Class Teacher (College)</td><td>Ministry of Education — Upazila Level</td><td>21 May 2022</td><td><span class="badge-gold">1st Place</span></td></tr>
+          <tr><td>15</td><td>Best Class Teacher (College)</td><td>Ministry of Education — Upazila Level</td><td>2 May 2024</td><td><span class="badge-gold">1st Place</span></td></tr>
+          <tr><td>16</td><td>Best Class Teacher (College)</td><td>Ministry of Education — District Level</td><td>5 May 2024</td><td><span class="badge-gold">1st Place</span></td></tr>
+          <tr><td>17</td><td>Qualified Teacher — Class Teacher Category</td><td>Ministry of Education — District Level</td><td>5 Oct 2024</td><td><span class="badge-gold">1st Place</span></td></tr>
+          <tr><td>18</td><td>Best Class Teacher (College)</td><td>Ministry of Education — Upazila Level</td><td>2026</td><td><span class="badge-gold">1st Place</span></td></tr>
+          <tr><td>19</td><td>Best Class Teacher (College)</td><td>Ministry of Education — District Level</td><td>12 Jan 2026</td><td><span class="badge-gold">1st Place</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-eyebrow">Get In Touch</div>
+    <h2 class="section-title">Let's Connect</h2>
+    <p class="contact-sub">For academic collaboration, training enquiries, or professional correspondence.</p>
+    <div class="contact-pills">
+      <a class="contact-pill" href="tel:01712944296">📞 01712944296</a>
+      <a class="contact-pill" href="mailto:asadlabib@gmail.com">✉️ asadlabib@gmail.com</a>
+      <div class="contact-pill">📍 Syed Shah Mostafa College, Moulvibazar</div>
+      <div class="contact-pill">🏠 Hedayat Monjil, Muktagacha, Mymensingh</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Muhammad Asadullah · Assistant Professor, Syed Shah Mostafa College · <a href="trainings.html">View Trainings</a></p>
+</footer>
+
+<script>
+  /* ── SCROLL PROGRESS ── */
+  const prog = document.getElementById('progress');
+  window.addEventListener('scroll',()=>{
+    const s = document.documentElement.scrollTop;
+    const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    prog.style.width = (s/h*100)+'%';
+  },{passive:true});
+
+  /* ── NAV SCROLL ── */
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll',()=>{
+    nav.classList.toggle('scrolled',window.scrollY > 50);
+  },{passive:true});
+
+  /* ── MOBILE MENU ── */
+  function toggleMenu(){
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.getElementById('navLinks').querySelectorAll('a').forEach(a=>{
+    a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  /* ── COUNTER ANIMATION ── */
+  function animateCounter(el){
+    const target = parseInt(el.dataset.count);
+    let current = 0;
+    const step = Math.ceil(target/40);
+    const timer = setInterval(()=>{
+      current = Math.min(current+step, target);
+      el.textContent = current + (el.dataset.suffix||'+');
+      if(current >= target) clearInterval(timer);
+    },40);
+  }
+
+  /* ── INTERSECTION OBSERVER ── */
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:0.12});
+
+  document.querySelectorAll('.reveal,.edu-item,.exp-card,.skill-pill,.achiev-big').forEach(el=>io.observe(el));
+
+  /* Counter trigger on hero */
+  const counterIO = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        document.querySelectorAll('[data-count]').forEach(animateCounter);
+        counterIO.disconnect();
+      }
+    });
+  },{threshold:0.3});
+  counterIO.observe(document.getElementById('hero'));
+
+  /* Stagger delays for skill pills */
+  document.querySelectorAll('.skill-pill').forEach((p,i)=>{
+    p.style.transitionDelay = (i*0.04)+'s';
+  });
+  document.querySelectorAll('.exp-card').forEach((c,i)=>{
+    c.style.transitionDelay = (i*0.08)+'s';
+  });
+  document.querySelectorAll('.edu-item').forEach((c,i)=>{
+    c.style.transitionDelay = (i*0.1)+'s';
+  });
+</script>
+</body>
+</html>
